@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Source Finder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'site-bg': '#0B1525',
+                        'card-bg': '#172A42',
+                        'primary': '#3B82F6',
+                        'primary-dark': '#2563EB'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-site-bg text-gray-100">
+
+<div class="flex min-h-screen">
+
+    <aside class="w-full md:w-72 bg-card-bg p-6 space-y-6">
+        <div class="text-3xl font-extrabold text-primary border-b pb-4">
+            🎮 SOURCE FINDER
+        </div>
+
+        <nav class="flex flex-col space-y-3">
+            <button onclick="navigate('search-section')" class="nav-item p-4">Search</button>
+            <button onclick="navigate('games-section')" class="nav-item p-4">Games</button>
+            <button onclick="navigate('support-section')" class="nav-item p-4">Support</button>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-8 overflow-y-auto custom-scroll">
+
+        <section id="search-section" class="hidden">
+            <h1 class="text-4xl font-bold mb-6">Find Your Game</h1>
+            <input id="search-input" type="text"
+                   placeholder="Search game..."
+                   class="w-full max-w-lg p-4 rounded-xl bg-card-bg">
+            <div id="game-list" class="grid md:grid-cols-2 gap-8 mt-10"></div>
+        </section>
+
+        <section id="games-section">
+            <h1 class="text-4xl font-bold mb-6">All Games Directory</h1>
+            <div id="game-list-full" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </section>
+
+        <section id="support-section" class="hidden bg-card-bg p-8 rounded-xl">
+            <h1 class="text-3xl font-bold text-primary mb-4">Support</h1>
+            <a href="https://wa.me/243907266725" target="_blank"
+               class="bg-primary px-6 py-3 rounded-lg inline-block">
+                Contact via WhatsApp
+            </a>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
